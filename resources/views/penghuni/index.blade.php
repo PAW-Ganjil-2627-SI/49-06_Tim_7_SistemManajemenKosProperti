@@ -18,6 +18,7 @@
 </head>
 <body>
 
+    <p><a href="{{ route('admin.kamar.index') }}">&larr; Kembali ke menu utama</a></p>
     <h2>Data Penghuni Kos</h2>
 
     <a href="{{ route('penghuni.create') }}" class="btn">+ Tambah Penghuni Baru</a>
@@ -32,7 +33,7 @@
                 <th>No</th>
                 <th>Nama</th>
                 <th>Identitas</th>
-                <th>Kamar</th>
+                <th>Pekerjaan</th>
                 <th>Telp</th>
                 <th style="text-align: center;">Aksi</th>
             </tr>
@@ -43,7 +44,7 @@
                 <td>{{ $index + 1 }}</td>
                 <td>{{ $p->nama }}</td>
                 <td>{{ $p->identitas }}</td>
-                <td>{{ $p->kamar }}</td>
+                <td>{{ $p->pekerjaan }}</td>
                 <td>{{ $p->telp }}</td>
                 <td style="text-align: center;">
                     <a href="{{ route('penghuni.edit', $p->id) }}" class="btn btn-warning">Edit</a>

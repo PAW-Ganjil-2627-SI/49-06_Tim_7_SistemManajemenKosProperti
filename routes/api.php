@@ -8,4 +8,5 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::apiResource('penghuni', PenghuniApiController::class);
+// Nama route diberi awalan "api." agar tidak menimpa route web penghuni.index, penghuni.store, dst.
+Route::apiResource('penghuni', PenghuniApiController::class)->names('api.penghuni');

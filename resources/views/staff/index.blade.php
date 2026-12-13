@@ -105,6 +105,8 @@
             </form>
         </div>
 
+        <p><a href="{{ route('admin.kamar.index') }}">&larr; Kembali ke menu utama</a></p>
+
         @if (session('success'))
             <div class="sukses">{{ session('success') }}</div>
         @endif

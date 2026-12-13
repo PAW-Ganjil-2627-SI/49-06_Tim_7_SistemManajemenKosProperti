@@ -7,25 +7,23 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Model Penghuni memakai tabel "penghuni" (bukan "penghunis").
      */
     public function up(): void
     {
-        Schema::create('penghunis', function (Blueprint $table) {
-            $table->id();
-            $table->string('nama');
-            $table->string('identitas');
-            $table->string('pekerjaan');
-            $table->string('telp');
-            $table->timestamps();
-        });
+        if (! Schema::hasTable('penghuni')) {
+            Schema::create('penghuni', function (Blueprint $table) {
+                $table->id();
+                $table->string('nama', 100);
+                $table->string('identitas', 50);
+                $table->string('pekerjaan', 100);
+                $table->string('telp', 20);
+            });
+        }
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('penghunis');
+        // Tidak dihapus agar data penghuni tetap aman.
     }
 };

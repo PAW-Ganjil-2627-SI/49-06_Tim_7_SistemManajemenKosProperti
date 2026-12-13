@@ -6,7 +6,11 @@
     <nav class="navigasi">
         <a href="{{ route('kamar.index') }}">Daftar Kamar</a><a href="{{ route('kamar.detail') }}">Detail Kamar</a><a href="{{ route('pesan.create') }}">Pesan Kamar</a>
         @auth
-            <a href="{{ route('pesanan-saya.index') }}">Pesanan Saya</a><span class="email-login">Login sebagai {{ auth()->user()->email }}</span>
+            <a href="{{ route('pesanan-saya.index') }}">Pesanan Saya</a>
+            @if (in_array(auth()->user()->role, ['admin', 'petugas'], true))
+                <a href="{{ route('admin.kamar.index') }}">Kelola Kamar</a><a href="{{ route('penghuni.index') }}">Data Penghuni</a><a href="{{ route('staff.index') }}">Data Staff</a>
+            @endif
+            <span class="email-login">Login sebagai {{ auth()->user()->email }}</span>
             <form action="{{ route('logout') }}" method="post" class="form-keluar">@csrf<button type="submit" class="tautan-nav">Keluar</button></form>
         @else
             <a href="{{ route('login') }}">Login</a><a href="{{ route('register') }}">Daftar</a>

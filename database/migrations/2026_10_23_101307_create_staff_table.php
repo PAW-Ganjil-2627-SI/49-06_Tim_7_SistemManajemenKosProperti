@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -9,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        if (!Schema::hasTable('staff')) {
+        if (! Schema::hasTable('staff')) {
             Schema::create('staff', function (Blueprint $table) {
                 $table->id();
                 $table->string('nama', 100);
@@ -23,7 +22,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        // Tabel staff sudah ada sebelumnya.
-        // Tidak dihapus agar data lama tetap aman.
+        // Tabel staff tidak dihapus agar data lama tetap aman.
     }
 };
