@@ -2,25 +2,25 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Membuat akun admin & petugas contoh hanya jika belum ada.
-     * Kata sandi awal: password (segera ganti setelah login).
-     */
     public function run(): void
     {
-        User::firstOrCreate(
-            ['email' => 'admin@gmail.com'],
-            ['nama' => 'Admin Kos', 'password' => 'password', 'role' => 'admin'],
-        );
+        // 1. Membuat akun Admin, Petugas, dan Pelanggan
+        $this->call(UserSeeder::class);
 
-        User::firstOrCreate(
-            ['email' => 'petugas@gmail.com'],
-            ['nama' => 'Petugas Kos', 'password' => 'password', 'role' => 'petugas'],
-        );
+        // 2. Membuat data tipe kamar
+        $this->call(TipeKamarSeeder::class);
+
+        // 3. Membuat data pemesanan kamar
+        $this->call(PemesananKamarSeeder::class);
+
+        // 4. Membuat data penghuni
+        $this->call(PenghuniSeeder::class);
+
+        // 5. Membuat data staff
+        $this->call(StaffSeeder::class);
     }
 }

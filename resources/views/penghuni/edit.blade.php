@@ -18,7 +18,8 @@
     <a href="{{ route('penghuni.index') }}" class="btn-back">&larr; Kembali</a>
 
     <form action="{{ route('penghuni.update', $penghuni) }}" method="POST">
-        @method('PUT')
+    @csrf
+    @method('PUT')
         <div class="form-group">
             <label>Nama Lengkap:</label>
             <input type="text" name="nama" value="{{ $penghuni->nama }}" required>

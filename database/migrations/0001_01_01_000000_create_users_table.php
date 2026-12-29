@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Aman dijalankan di database yang sudah berisi tabel users (hasil import db_kost).
-     */
     public function up(): void
     {
         if (! Schema::hasTable('users')) {
@@ -43,8 +40,8 @@ return new class extends Migration
 
     public function down(): void
     {
-        // Sengaja tidak menghapus tabel users agar data akun tidak hilang.
-        Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
+        Schema::dropIfExists('password_reset_tokens');
+        Schema::dropIfExists('users');
     }
 };
