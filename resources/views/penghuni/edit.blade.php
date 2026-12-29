@@ -18,6 +18,7 @@
     <a href="{{ route('penghuni.index') }}" class="btn-back">&larr; Kembali</a>
 
     <form action="{{ route('penghuni.update', $penghuni) }}" method="POST">
+        @csrf
         @method('PUT')
         <div class="form-group">
             <label>Nama Lengkap:</label>
