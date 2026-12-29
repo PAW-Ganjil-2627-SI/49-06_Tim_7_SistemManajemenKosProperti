@@ -57,7 +57,6 @@ class PesananController extends Controller
         $pemesanan = $this->pesananUntukDikelola($id);
         $data = $this->validasi($request);
         $pemesanan->update([
-            'email' => Auth::user()->email,
             'nama_kamar' => trim($data['nama_kamar']),
             'lantai' => (int) $data['lantai'],
             'tipe_kamar_id' => (int) $data['tipe_kamar_id'],
