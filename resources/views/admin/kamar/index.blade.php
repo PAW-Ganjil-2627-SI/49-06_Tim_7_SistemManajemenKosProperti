@@ -7,7 +7,7 @@
     </div>
     <div class="tabel-bungkus">
         <table>
-            <thead><tr><th>Tipe Kamar</th><th>Ukuran</th><th>Harga Sewa per Bulan</th><th>Fasilitas</th><th>Aksi</th></tr></thead>
+            <thead><tr><th>Tipe Kamar</th><th>Ukuran</th><th>Harga Sewa per Bulan</th><th>Fasilitas</th><th></th><th>Aksi</th></tr></thead><th>Penanggung Jawab</th>
             <tbody>
             @forelse ($daftarKamar as $kamar)
                 <tr>
@@ -15,6 +15,7 @@
                     <td>{{ $kamar->ukuran }}</td>
                     <td>Rp{{ number_format($kamar->harga, 0, ',', '.') }}</td>
                     <td>{{ $kamar->fasilitas }}</td>
+                    <td>{{ 'Basmal Syafitnanala' }}</td>
                     <td class="aksi">
                         <a href="{{ route('admin.kamar.edit', $kamar) }}">Edit</a>
                         @if(auth()->user()->role === 'admin')
@@ -22,11 +23,16 @@
                         @endif
                     </td>
             @empty
-                <tr><td colspan="5" class="kosong">Belum ada tipe kamar. Klik Tambah Tipe Kamar untuk mulai.</td></tr>
+                <tr><td colspan="6" class="kosong">Belum ada tipe kamar. Klik Tambah Tipe Kamar untuk mulai.</td></tr>
             @endforelse
             </tbody>
         </table>
     </div>
     <p>Harga di atas adalah harga sewa dasar per bulan.</p>
+
+    $daftarKamar = tipeKamar::with('staff')
+    ->orderBy('staff_id')->orderBy('id')->get();
+    return view('admin.kamar.index',
+    compact('daftarKamar'));
 </main>
 @endsection
