@@ -1,4 +1,4 @@
-<?php
+    <?php
 
 use App\Http\Controllers\Api\PenghuniApiController;
 use App\Http\Controllers\Api\TipeKamarApiController;

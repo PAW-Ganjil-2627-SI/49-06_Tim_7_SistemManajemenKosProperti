@@ -14,6 +14,11 @@
         th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
         th { background-color: #007bff; color: white; }
         .alert { padding: 12px; background: #d4edda; color: #155724; margin-bottom: 15px; border-radius: 4px; }
+    <form method="GET" action="{{ route('penghuni.index') }}">
+<select name="tipe_kamar_id">
+    <option value="">-- Semua --</option>
+    @foreach ($opsi as $item)
+        <option value="{{ $item->id }}" @selected($filterId == $item->id)>{{ }}
     </style>
 </head>
 <body>

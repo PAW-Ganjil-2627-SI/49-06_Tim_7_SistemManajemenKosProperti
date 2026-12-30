@@ -71,4 +71,9 @@ class PenghuniController extends Controller
         return redirect()->route('penghuni.index')
                          ->with('success', 'Data penghuni berhasil dihapus!');
     }
+        $opsi = TipeKamar::orderBy('nama')->get():
+    $filterId = $request->query('tipe_kamar_id');
+    $penghunis = Penghuni::with('tipeKamar')
+        ->when($filterId, fn($q) => $q->where('tipe_kamar_id', $filterId))
+        ->latest()->get(); 
 }
